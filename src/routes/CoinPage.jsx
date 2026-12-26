@@ -47,7 +47,7 @@ const CoinPage = () => {
         <div>
           <div className='flex justify-between'>
             {coin.market_data?.current_price 
-            ? (<p className='text-3xl font-bold'>{coin.market_data.current_price.usd.toLocaleString()}</p>)
+            ? (<p className='text-3xl font-bold'>{coin.market_data.current_price.usd?.toLocaleString() ?? 'N/A'}</p>)
             : null}
             <p>7 Days</p>
           </div>
@@ -62,14 +62,14 @@ const CoinPage = () => {
             <div>
               <p className='text-gray-500 text-sm '>Market Cap</p>
               {coin.market_data?.market_cap 
-              ? (<p>{coin.market_data.market_cap.usd.toLocaleString()}</p>) 
+              ? (<p>{coin.market_data.market_cap.usd?.toLocaleString() ?? 'N/A'}</p>) 
               : null}
             </div>
 
             <div>
               <p>Volume (24h)</p>
               {coin.market_data?.market_cap 
-              ? (<p>{coin.market_data.total_volume.usd.toLocaleString()}</p>) 
+              ? (<p>{coin.market_data.total_volume.usd?.toLocaleString() ?? 'N/A'}</p>) 
               : null}
             </div>
           </div>
@@ -78,14 +78,14 @@ const CoinPage = () => {
             <div>
               <p className='text-gray-500 text-sm'>24h High</p>
               {coin.market_data?.high_24h 
-              ? (<p>{coin.market_data.high_24h.usd.toLocaleString()}</p>) 
+              ? (<p>{coin.market_data.high_24h.usd?.toLocaleString() ?? 'N/A'}</p>) 
               : null}
             </div>
 
             <div>
               <p className='text-gray-500 text-sm'>24h Low</p>
               {coin.market_data?.low_24h 
-              ? (<p>{coin.market_data.low_24h.usd.toLocaleString()}</p>) 
+              ? (<p>{coin.market_data.low_24h.usd?.toLocaleString() ?? 'N/A'}</p>) 
               : null}
             </div>
           </div>
