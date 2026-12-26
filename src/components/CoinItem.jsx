@@ -7,6 +7,9 @@ import { Sparklines, SparklinesLine } from 'react-sparklines';
 import { db } from '../firebase';
 import { arrayUnion, arrayRemove, doc, updateDoc, getDoc, setDoc } from 'firebase/firestore';
 
+// CoinGecko returns null for values it does not have.
+const formatUsd = (value) => (value == null ? 'N/A' : `$${value.toLocaleString()}`);
+
 const CoinItem = ({ coin }) => {
   const { user } = UserAuth();
   const [savedCoin, setSavedCoin] = useState(false);
@@ -67,6 +70,8 @@ const CoinItem = ({ coin }) => {
     }
   };
 
+  const change = coin.price_change_percentage_24h;
+
   return (
     <tr className='h-[80px] border-b overflow-hidden'>
       <td onClick={saveCoin} className='cursor-pointer'>
@@ -82,14 +87,14 @@ const CoinItem = ({ coin }) => {
         </Link>
       </td>
       <td>{coin.symbol.toUpperCase()}</td>
-      <td>${coin.current_price.toLocaleString()}</td>
+      <td>{formatUsd(coin.current_price)}</td>
       <td>
-        {coin.price_change_percentage_24h > 0
-          ? (<p className='text-green-600'>{coin.price_change_percentage_24h.toFixed(2)}%</p>)
-          : (<p className='text-red-600'>{coin.price_change_percentage_24h.toFixed(2)}%</p>)}
+        {change == null
+          ? <p>N/A</p>
+          : <p className={change > 0 ? 'text-green-600' : 'text-red-600'}>{change.toFixed(2)}%</p>}
       </td>
-      <td className='w-[180px] hidden md:table-cell'>${coin.total_volume.toLocaleString()}</td>
-      <td className='w-[180px] hidden md:table-cell'>${coin.market_cap.toLocaleString()}</td>
+      <td className='w-[180px] hidden md:table-cell'>{formatUsd(coin.total_volume)}</td>
+      <td className='w-[180px] hidden md:table-cell'>{formatUsd(coin.market_cap)}</td>
       <td>
         {coin.sparkline_in_7d && coin.sparkline_in_7d.price ? (
           <Sparklines data={coin.sparkline_in_7d.price}>
